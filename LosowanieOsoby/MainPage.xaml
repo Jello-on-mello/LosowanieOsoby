@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LosowanieOsoby.MainPage">
+
+    <ContentPage.Resources>
+        <StyleSheet Source="/Resources/Styles/Styles.css" />
+    </ContentPage.Resources>
+
+    <Grid StyleClass="main-layout" ColumnDefinitions="*,*">
+
+        <VerticalStackLayout Grid.Column="0" StyleClass="left-panel">
+
+            <HorizontalStackLayout StyleClass="picker-row">
+
+                <Picker x:Name="NumberPicker" StyleClass="input-picker" SelectedIndex="0">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>1</x:String>
+                            <x:String>2</x:String>
+                            <x:String>3</x:String>
+                            <x:String>4</x:String>
+                            <x:String>5</x:String>
+                            <x:String>6</x:String>
+                            <x:String>7</x:String>
+                            <x:String>8</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Picker x:Name="LetterPicker" StyleClass="input-picker" SelectedIndex="0">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>A</x:String>
+                            <x:String>B</x:String>
+                            <x:String>C</x:String>
+                            <x:String>D</x:String>
+                            <x:String>E</x:String>
+                            <x:String>F</x:String>
+                            <x:String>G</x:String>
+                            <x:String>H</x:String>
+                            <x:String>I</x:String>
+                            <x:String>J</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Button StyleClass="action-button" Text="Wybierz" Clicked="SelectClass"/>
+            </HorizontalStackLayout>
+
+            <Entry x:Name="StudentEntry" StyleClass="text-input" Placeholder="Uczeń"/>
+
+            <HorizontalStackLayout StyleClass="button-row">
+                <Button StyleClass="primary-button" Text="Dodaj" Clicked="AddStudent"/>
+                <Button StyleClass="secondary-button" Text="Wczytaj" Clicked="LoadClass"/>
+                <Button StyleClass="secondary-button" Text="Zapisz" Clicked="SaveClass"/>
+            </HorizontalStackLayout>
+
+            <CollectionView x:Name="StudentsList" StyleClass="students-collection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid StyleClass="student-item" ColumnDefinitions="Auto,*,Auto,Auto">
+                            <CheckBox StyleClass="item-check" IsChecked="{Binding IsPresent}"/>
+                            <Label Grid.Column="1" StyleClass="item-name" Text="{Binding Name}"/>
+                            <Label Grid.Column="2" StyleClass="item-count" Text="{Binding AnswerCount}"/>
+                            <Button Grid.Column="3" StyleClass="danger-button" Text="Usuń" Clicked="DeleteStudent" CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Column="1" StyleClass="right-panel">
+
+            <Label StyleClass="header-title" Text="LOSOWANIE" />
+
+            <Button StyleClass="main-action-button" Text="Losuj ucznia" Clicked="DrawStudent"/>
+
+            <Button StyleClass="warning-button" Text="Reset odpowiedzi" Clicked="ResetStudents"/>
+
+            <Label x:Name="ResultLabel" StyleClass="result-display" Text="Wynik"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
